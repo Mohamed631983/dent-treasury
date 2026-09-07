@@ -4844,14 +4844,20 @@ function executePrint() {
     
     const printWindow = window.open('', '_blank');
     let printContent = '';
+    const cutLine = '<div style="border-top: 2px dashed #999; margin: 15px 0; width: 90%; margin-left: auto; margin-right: auto;"></div>';
     
-    for (let i = 0; i < copies; i++) {
-        if (printType === 'cash') {
+    if (printType === 'cash') {
+        for (let i = 0; i < copies; i++) {
             printContent += generateCashReceiptHTML(printData, false);
-        } else {
-            printContent += generateUnjustifiedReceiptHTML(printData, false);
+            if (i < copies - 1) printContent += '<div style="page-break-after: always;"></div>';
         }
-        if (i < copies - 1) printContent += '<div style="page-break-after: always;"></div>';
+    } else {
+        const receiptHTML = generateUnjustifiedReceiptHTML(printData, false);
+        const pages = copies;
+        for (let p = 0; p < pages; p++) {
+            printContent += receiptHTML + cutLine + receiptHTML;
+            if (p < pages - 1) printContent += '<div style="page-break-after: always;"></div>';
+        }
     }
     
     printWindow.document.write(`
@@ -4899,7 +4905,7 @@ function generateCashReceiptHTML(data, isPreview) {
         <div class="print-receipt">
             <div class="print-receipt-header">
                 <div class="print-institution-names">
-                    <div class="print-uni-right">جامعة المنصورة<br>كلية طب الأسنان<br>الخــــــــزينـــــــــة</div>
+                    <div class="print-uni-right">جامعة المنصورة<br>كلية طب الأسنان<br>الخــــــزينــــــــة</div>
                     <div class="print-title-center">
                         <h2>بيان استلام نقدية</h2>
                     </div>
@@ -4952,18 +4958,15 @@ function generateCashReceiptHTML(data, isPreview) {
                 </div>
             </div>
             
-            <div class="print-receipt-footer" style="border-top: none; margin-top: 5px; padding-top: 0;">
+            <div class="print-receipt-footer" style="border-top: none; margin-top: 10px; padding-top: 0;">
                 <div class="print-signature">
                     <p>المختص</p>
-                    <div class="line"></div>
                 </div>
                 <div class="print-signature">
-                    <p>رئيس الخــــــــزينـــــــــة</p>
-                    <div class="line"></div>
+                    <p>رئيس الخــــــزينــــــــة</p>
                 </div>
                 <div class="print-signature">
                     <p>أمين الكلية</p>
-                    <div class="line"></div>
                 </div>
             </div>
             
@@ -4986,7 +4989,7 @@ function generateUnjustifiedReceiptHTML(data, isPreview) {
         <div class="print-receipt" style="border-color: #b71c1c;">
             <div class="print-receipt-header" style="border-bottom-color: #b71c1c;">
                 <div class="print-institution-names">
-                    <div class="print-uni-right" style="color: #b71c1c;">جامعة المنصورة<br>كلية طب الأسنان<br>الخــــــــزينـــــــــة</div>
+                    <div class="print-uni-right" style="color: #b71c1c;">جامعة المنصورة<br>كلية طب الأسنان<br>الخــــــزينــــــــة</div>
                     <div class="print-title-center">
                         <h2 style="color: #b71c1c; border-color: #b71c1c;">مبالغ صرفت بدون وجه حق</h2>
                     </div>
@@ -5021,18 +5024,15 @@ function generateUnjustifiedReceiptHTML(data, isPreview) {
                 </div>
             </div>
             
-            <div class="print-receipt-footer" style="border-top: none; margin-top: 15px; padding-top: 0;">
+            <div class="print-receipt-footer" style="border-top: none; margin-top: 10px; padding-top: 0;">
                 <div class="print-signature">
                     <p style="color: #b71c1c;">المختص</p>
-                    <div class="line"></div>
                 </div>
                 <div class="print-signature">
-                    <p style="color: #b71c1c;">رئيس الخــــــــزينـــــــــة</p>
-                    <div class="line"></div>
+                    <p style="color: #b71c1c;">رئيس الخــــــزينــــــــة</p>
                 </div>
                 <div class="print-signature">
                     <p style="color: #b71c1c;">أمين الكلية</p>
-                    <div class="line"></div>
                 </div>
             </div>
             
@@ -5220,10 +5220,9 @@ function getPrintCSS() {
         .print-totals { margin: 8px 0; padding: 8px 0; border-top: 2px solid #1a237e; text-align: right; direction: rtl; }
         .print-total-row { display: flex; justify-content: flex-start; align-items: center; margin-bottom: 4px; font-size: 14px; gap: 10px; direction: rtl; }
         .print-total-row.total { font-size: 18px; font-weight: 700; color: #2e7d32; margin-bottom: 3px; }
-        .print-receipt-footer { margin-top: 8px; display: flex; justify-content: space-around; padding-top: 0; border-top: none; }
-        .print-signature { text-align: center; font-size: 14px; min-width: 150px; }
-        .print-signature p { font-weight: 700; font-size: 14px; margin: 0 0 8px 0; color: #1a237e; }
-        .print-signature .line { width: 160px; border-top: 2px solid #333; margin: 0 auto; }
+        .print-receipt-footer { margin-top: 15px; display: flex; justify-content: space-between; padding: 0 20px; border-top: none; }
+        .print-signature { text-align: center; font-size: 14px; flex: 1; padding-bottom: 50px; }
+        .print-signature p { font-weight: 700; font-size: 14px; margin: 0; color: #1a237e; }
         .print-page-footer { margin-top: 10px; padding-top: 8px; border-top: 2px solid #1a237e; }
         .print-footer-row { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 600; }
         .print-form-code { font-family: monospace; font-size: 12px; color: #666; }

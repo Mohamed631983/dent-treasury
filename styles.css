@@ -2260,8 +2260,6 @@ body {
         width: 100%;
         border: none;
         page-break-inside: avoid;
-        max-height: 270mm;
-        overflow: hidden;
     }
 }
 
@@ -2416,28 +2414,23 @@ body {
 .print-receipt-footer {
     margin-top: 15px;
     display: flex;
-    justify-content: space-around;
-    padding-top: 0;
+    justify-content: space-between;
+    padding: 0 20px;
     border-top: none;
 }
 
 .print-signature {
     text-align: center;
     font-size: 15px;
-    min-width: 150px;
+    flex: 1;
+    padding-bottom: 50px;
 }
 
 .print-signature p {
     font-weight: 700;
     font-size: 15px;
-    margin: 0 0 15px 0;
+    margin: 0;
     color: var(--primary-color);
-}
-
-.print-signature .line {
-    width: 160px;
-    border-top: 2px solid #333;
-    margin: 0 auto;
 }
 
 .print-footer-info {
