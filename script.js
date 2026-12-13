@@ -1338,8 +1338,8 @@ let printType = null;
 let inactivityTimer = null;
 let inactivityWarningTimer = null;
 let inactivityCountdown = null;
-const INACTIVITY_TIMEOUT = 30 * 60 * 1000; // 30 minutes
-const INACTIVITY_WARNING = 25 * 60 * 1000; // 25 minutes (warning 5 min before)
+const INACTIVITY_TIMEOUT = 0; // auto logout disabled (0 = never)
+const INACTIVITY_WARNING = 0; // warning disabled
 let originalEditData = null; // Store original data when editing
 
 // Firebase Configuration
@@ -1546,7 +1546,7 @@ function resetInactivityTimer() {
     const warningModal = document.getElementById('session-warning-modal');
     if (warningModal) warningModal.remove();
     
-    if (currentUser) {
+    if (currentUser && INACTIVITY_TIMEOUT > 0) {
         // Warning timer (5 min before logout)
         inactivityWarningTimer = setTimeout(() => {
             showSessionWarning();
@@ -4958,15 +4958,18 @@ function generateCashReceiptHTML(data, isPreview) {
                 </div>
             </div>
             
-            <div class="print-receipt-footer" style="border-top: none; margin-top: 10px; padding-top: 0;">
+            <div class="print-receipt-footer" style="border-top: none; margin-top: 5px; padding-top: 0;">
                 <div class="print-signature">
                     <p>المختص</p>
+                    <div class="line"></div>
                 </div>
                 <div class="print-signature">
                     <p>رئيس الخــــــزينــــــــة</p>
+                    <div class="line"></div>
                 </div>
                 <div class="print-signature">
                     <p>أمين الكلية</p>
+                    <div class="line"></div>
                 </div>
             </div>
             
@@ -5024,15 +5027,18 @@ function generateUnjustifiedReceiptHTML(data, isPreview) {
                 </div>
             </div>
             
-            <div class="print-receipt-footer" style="border-top: none; margin-top: 10px; padding-top: 0;">
+            <div class="print-receipt-footer" style="border-top: none; margin-top: 15px; padding-top: 0;">
                 <div class="print-signature">
                     <p style="color: #b71c1c;">المختص</p>
+                    <div class="line"></div>
                 </div>
                 <div class="print-signature">
                     <p style="color: #b71c1c;">رئيس الخــــــزينــــــــة</p>
+                    <div class="line"></div>
                 </div>
                 <div class="print-signature">
                     <p style="color: #b71c1c;">أمين الكلية</p>
+                    <div class="line"></div>
                 </div>
             </div>
             
@@ -5220,9 +5226,10 @@ function getPrintCSS() {
         .print-totals { margin: 8px 0; padding: 8px 0; border-top: 2px solid #1a237e; text-align: right; direction: rtl; }
         .print-total-row { display: flex; justify-content: flex-start; align-items: center; margin-bottom: 4px; font-size: 14px; gap: 10px; direction: rtl; }
         .print-total-row.total { font-size: 18px; font-weight: 700; color: #2e7d32; margin-bottom: 3px; }
-        .print-receipt-footer { margin-top: 15px; display: flex; justify-content: space-between; padding: 0 20px; border-top: none; }
-        .print-signature { text-align: center; font-size: 14px; flex: 1; padding-bottom: 50px; }
-        .print-signature p { font-weight: 700; font-size: 14px; margin: 0; color: #1a237e; }
+        .print-receipt-footer { margin-top: 8px; display: flex; justify-content: space-around; padding-top: 0; border-top: none; }
+        .print-signature { text-align: center; font-size: 14px; min-width: 150px; }
+        .print-signature p { font-weight: 700; font-size: 14px; margin: 0 0 8px 0; color: #1a237e; }
+        .print-signature .line { width: 160px; border-top: 2px solid #333; margin: 0 auto; }
         .print-page-footer { margin-top: 10px; padding-top: 8px; border-top: 2px solid #1a237e; }
         .print-footer-row { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 600; }
         .print-form-code { font-family: monospace; font-size: 12px; color: #666; }
