@@ -2412,9 +2412,11 @@ body {
 }
 
 .print-receipt-footer {
-    margin-top: 15px;
+    margin-top: 18px;
     display: flex;
-    justify-content: space-around;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
     padding-top: 0;
     border-top: none;
 }
@@ -2422,20 +2424,20 @@ body {
 .print-signature {
     text-align: center;
     font-size: 15px;
-    min-width: 150px;
+    flex: 1 1 0;
+    min-width: 0;
 }
 
 .print-signature p {
     font-weight: 700;
     font-size: 15px;
-    margin: 0 0 15px 0;
+    margin: 0 0 60px 0;
+    line-height: 1.4;
     color: var(--primary-color);
 }
 
 .print-signature .line {
-    width: 160px;
-    border-top: 2px solid #333;
-    margin: 0 auto;
+    display: none;
 }
 
 .print-footer-info {
